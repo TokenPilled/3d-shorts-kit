@@ -1,0 +1,7 @@
+# Python 3.10 - 3.12 (Kokoro does not support newer versions yet). Installed into .venv by setup/setup.py.
+kokoro>=0.9.4          # text to speech, Apache-2.0, model hexgrad/Kokoro-82M downloads on first use
+soundfile
+numpy
+scipy
+pillow
+faster-whisper         # speech check of the finished film (workshop/measure.py)

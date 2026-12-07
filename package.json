@@ -1,0 +1,17 @@
+{
+  "name": "3d-shorts-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent workflow for narrated three.js 3D animated shorts and videos (voice: Kokoro, render: headless Chrome, ffmpeg).",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "node setup/setup.js",
+    "example": "node workshop/make_example.js",
+    "pack": "node setup/pack_release.js"
+  },
+  "dependencies": {
+    "puppeteer": "24.43.1",
+    "three": "0.170.0"
+  }
+}

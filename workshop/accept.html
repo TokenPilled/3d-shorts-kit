@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Acceptance</title><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Test page for object acceptance (core, workshop/ACCEPTANCE.md). Called via workshop/accept.js.
+// Address: ?obj=/path/to/object.js&style=boxfigure[&duration=3][&opt=<json>]
+// Object and scene modules have the same interface as in the film (engine/film.js):
+//   default (ctx) => ({ hero, anim(tl), duration?, camera?, parts? }), ctx from sceneCtx (words: opt.words = { word: second }).
+// Light as in the film (style pack). Camera: template 'close' with a long move, so the three frames show motion and closeness.
+// &camera=scene takes the camera the scene suggests itself instead.
+import { THREE, start, done } from '/workshop/engine/core.js';
+import * as K from '/workshop/engine/core.js';
+import { sceneCtx, cameraFor } from '/workshop/engine/film.js';
+import { moveSet, hullWorld } from '/workshop/engine/camera.js';
+const Q = new URLSearchParams(location.search);
+const style = await import(`/styles/${Q.get('style') || 'boxfigure'}/style.js`);
+const opt = JSON.parse(Q.get('opt') || '{}');
+const L = style.LIGHT;
+start({ ...style.FRAME, ...style.FRAME.look, background: L.background, fogColor: L.fog[0], fog: L.fog[1] });
+const g = new THREE.Group(); K.scene.add(g);
+const D0 = Number(Q.get('duration') || opt.duration || 3);
+const sounds = [];
+const events = new Set();
+const ctx = sceneCtx({ g, style, opt, duration: D0, sounds, events });
+const O = await (await import(Q.get('obj'))).default(ctx);
+const D = Number(Q.get('duration') || O.duration || D0);
+if (O.floor !== false && !g.userData.hasFloor) ctx.floor();
+const C = cameraFor(O, Q.get('camera') === 'scene' ? {} : { kind: 'close', side: 25, height: 17, move: 0.3, share: 0.6, target: undefined, over: undefined, p0: undefined }, D);
+O.anim(Math.max(0, D - 0.001)); O.anim(D / 2);
+window.reviewEvents = [{ num: 1, times: [...events].flatMap(t => [t + Math.min(.025, (D-t)/3), t + Math.min(.12, (D-t)*2/3)]) }];
+if (ctx.light && O.light !== false) ctx.light.aim(hullWorld([].concat(O.hero)));
+window.shots = [[1, 'object', 0, D]];
+if (O.background) K.scene.background.set(O.background);
+if (O.fog && K.scene.fog) { K.scene.fog.color.set(O.fog[0]); K.scene.fog.density = O.fog[1]; }
+window.sounds = sounds;
+function animate(t) {
+  K.fin.uniforms.uFlash.value = 0; K.fin.uniforms.uTint.value.setRGB(0, 0, 0);
+  O.anim(t);
+  moveSet(C, t, D);
+  K.FRAME.hero = C.target ?? [].concat(O.hero); K.FRAME.target = C.share; K.FRAME.frontal = C.frontal;
+}
+done(animate, D);
+</script></body></html>

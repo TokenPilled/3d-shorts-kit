@@ -1,0 +1,44 @@
+# installed by setup
+node_modules/
+.venv/
+venv/
+.cache/
+__pycache__/
+*.pyc
+*.log
+
+# downloaded (CC0, see sounds/SOURCES.md after running workshop/get_sounds.py)
+sounds/
+workshop/assets/packs/
+workshop/assets/stock/
+workshop/assets/quarantine/
+workshop/assets/sheets/
+workshop/assets/stock_index.json
+voice_samples/
+
+# outputs of every video (frames, silent film, mixed audio, finished MP4)
+render/
+**/render/
+**/acceptance/
+**/measurement/
+**/review_output/
+**/audio_check.json
+**/render_report.json
+*.mp4
+*.wav
+*.mov
+*_check.md
+workshop/example_film/audio/words.json
+workshop/example_film/audio/raw/
+
+# your own videos live in videos/; keep them out of the kit repository unless you want to share them
+videos/
+
+# system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local preferences and private release-check terms (never packaged)
+kit.config.json
+*.local.json

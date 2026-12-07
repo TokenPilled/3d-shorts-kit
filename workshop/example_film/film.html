@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Example film</title><style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Example of the structure: film.html is only the list from the shot list.
+// Word times: audio/words.json, made by workshop/voice.py from audio/narration.txt (Kokoro).
+import { film } from '/workshop/engine/film.js';
+await film({
+  folder: '/workshop/example_film', style: 'boxfigure',
+  items: [
+    { scene: '/workshop/example_object', camera: { kind: 'close', side: -20 } },
+    { start: 'thousands', scene: 'prefab/reaction', opt: { word: 'computers', from: 'tired', to: 'shock' } },
+    { start: 'one', scene: 'prefab/reaction', opt: { word: 'picture', from: 'ponder', to: 'joy', lightAfter: '#ffc070' },
+      camera: { kind: 'close', side: 30, height: 20 } },
+    { start: [2, 'this'], scene: '/workshop/example_object', camera: { kind: 'detail', roll: 10, move: 0.14 } },
+    { start: [2, 'public'], scene: 'prefab/reaction', opt: { word: 'millions', from: 'calm', to: 'proud', lightAfter: '#9cc4ff' },
+      camera: { kind: 'close', side: -25, height: 15, move: 0.14 } },
+  ],
+  subtitle: { replace: [['eight', 'months', '8 MONTHS']] },
+});
+</script></body></html>

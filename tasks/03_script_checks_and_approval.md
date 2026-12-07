@@ -1,0 +1,9 @@
+# 03 - Check the text and obtain approval
+
+**Inputs:** the complete `script.md`, sources, and the exact reviewer instructions in section 3 of `workshop/SCRIPT.md`.
+
+**Action:** confirm the 1-line custom-object estimate (soft economy target **2–3** custom-coded hero objects; prefabs, catalog items, CC0 stock via `asset_search.py`, and inline primitives/backdrop shifts do not count — if > 3, note the expected scope for user confirmation rather than aborting) and speaking-rate check (`node workshop/run_python.js workshop/voice_check.py --script <video>`; **`words/s > 3.3` is a script-phase stop** — trim before approval). Perform script-critic (including repeated-opener check), fact-checker and cold-viewer checks using at most three independent helpers concurrently (strongest model where tiering is available), or sequentially without helpers. Address findings; repeat fact-checking and the cold-viewer test after script changes. Present the **whole final narration in chat**, with a brief explanation and material unresolved weaknesses. **Stop until the user explicitly approves this version.** No production command is permitted before that reply.
+
+**Output files:** `<video>/review/script_critic.md`, `script_facts.md`, `script_cold_viewer.md`; updated `<video>/script.md` and `RUNLOG.md` (log milestone token usage via `node workshop/run_python.js workshop/token_usage.py videos/<name> --markdown`).
+
+**Done when:** checks are addressed, `words/s <= 3.3`, custom-object count is noted in `script.md` (with any > 3 scope confirmed with the user), the exact version has been shown in chat and the actual approving user reply is recorded as `script approved`. A file, general MP4 request or topic approval alone does not pass this gate. **Recommended:** right after recording `script approved`, remind the user to start a **New Chat** and type `"Continue my approved 3D short in the kit folder."` so production begins with a clean context window.

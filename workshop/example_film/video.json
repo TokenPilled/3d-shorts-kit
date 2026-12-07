@@ -1,0 +1,9 @@
+{
+ "name": "example_film",
+ "style": "boxfigure",
+ "check": "boxfigure_short",
+ "voice": "af_heart",
+ "tempo": 1.0,
+ "music": "day-jobs.mp3",
+ "sound_mode": "shortform"
+}

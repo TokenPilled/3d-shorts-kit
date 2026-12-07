@@ -1,0 +1,87 @@
+{
+ "_hint": "Target ranges per style, measured on reference videos. [min, max]. Values outside = warning, not a hard stop.",
+ "boxfigure_short": {
+  "format": [
+   720,
+   1280
+  ],
+  "fps": 30,
+  "lufs": [
+   -15.5,
+   -12.5
+  ],
+  "cuts_per_min": [
+   30,
+   50
+  ],
+  "shot_median_s": [
+   1.0,
+   1.7
+  ],
+  "share_calm_block": [
+   0,
+   0.12
+  ],
+  "share_zoom_over_0_05": [
+   0.7,
+   0.95
+  ],
+  "brightness": [
+   0.12,
+   0.2
+  ],
+  "saturation": [
+   0.5,
+   0.7
+  ],
+  "share_almost_black": [
+   0.1,
+   0.25
+  ],
+  "shadow_blue": true,
+  "words_per_s": [
+   2.4,
+   3.3
+  ]
+ },
+ "boxfigure_long": {
+  "format": [
+   1280,
+   720
+  ],
+  "fps": 30,
+  "lufs": [
+   -15,
+   -13
+  ],
+  "cuts_per_min": [
+   11,
+   20
+  ],
+  "shot_median_s": [
+   2.8,
+   4.2
+  ],
+  "share_calm_block": [
+   0.05,
+   0.28
+  ],
+  "share_zoom_over_0_05": [
+   0.55,
+   0.85
+  ],
+  "brightness": [
+   0.08,
+   0.23
+  ],
+  "saturation": [
+   0.55,
+   0.72
+  ],
+  "shadow_blue": true,
+  "words_per_s": [
+   2.4,
+   3.3
+  ]
+ }
+}
