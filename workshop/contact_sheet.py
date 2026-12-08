@@ -3,7 +3,7 @@
 Usage:
   node workshop/run_python.js workshop/contact_sheet.py --strip <folder>
       Strip sheets from render.js strip: one row per shot with three frames (right after the cut, middle, end),
-      three shots side by side, twelve per sheet -> <folder>/_strip_N.png
+      two shots side by side, six per sheet -> <folder>/_strip_N.png
   node workshop/run_python.js workshop/contact_sheet.py --acceptance <folder> <reference-image> [target.png]
       Acceptance strip of an object: a.png, b.png, c.png from <folder> large, the reference crop on the right
   node workshop/run_python.js workshop/contact_sheet.py --blind <strip-folder | film.mp4> <style> [from-shot | from-second]
@@ -55,7 +55,7 @@ def panel(files, target, columns=7, w=216, h=384, caption=None):
     print(f"{len(files)} frames -> {target}")
 
 
-def strip(folder, per_line=3, lines=4, w=170, h=302):
+def strip(folder, per_line=2, lines=3, w=250, h=None):
     folder = Path(folder)
     info = json.loads((folder / "strip.json").read_text(encoding="utf8"))
     # Keep the familiar three-frame strips and add rows for every timed event.
@@ -65,11 +65,24 @@ def strip(folder, per_line=3, lines=4, w=170, h=302):
         for offset in range(0, len(samples), 3):
             rows.append({**entry, "samples": samples[offset:offset + 3], "event_row": offset // 3})
     info = rows
+    if h is None:
+        h = round(w * 16 / 9)
+        for entry in info:
+            for sample in entry["samples"]:
+                f = folder / sample["file"]
+                if f.exists():
+                    with Image.open(f) as probe:
+                        h = max(1, round(w * probe.height / probe.width))
+                    break
+            else:
+                continue
+            break
     for old in folder.glob("_strip_*.png"):
         old.unlink()
     per_panel, gap, head = per_line * lines, 14, 22
     bw = 3 * w + 2 * 2
     sides = [info[i:i + per_panel] for i in range(0, len(info), per_panel)]
+    resample = getattr(Image, "Resampling", Image).LANCZOS
     for s, part in enumerate(sides, 1):
         nz = (len(part) + per_line - 1) // per_line
         T = Image.new("RGB", (per_line * bw + (per_line - 1) * gap, nz * (h + head + gap)), "#000")
@@ -82,7 +95,7 @@ def strip(folder, per_line=3, lines=4, w=170, h=302):
             for k, sample in enumerate(e['samples']):
                 f = folder / sample['file']
                 if f.exists():
-                    T.paste(Image.open(f).convert("RGB").resize((w, h)), (x0 + k * (w + 2), y0 + head))
+                    T.paste(Image.open(f).convert("RGB").resize((w, h), resample), (x0 + k * (w + 2), y0 + head))
         target = folder / f"_strip_{s}.png"
         T.save(target)
         print(f"SHEET {len(part)} shots -> {target}")

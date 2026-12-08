@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — v1.1.0 — Sharper Review Contact Sheets
+
+- **`workshop/contact_sheet.py`:** Increased review strip tile size from `170x302` (12 shots per sheet) to `250x444` (6 shots per sheet, Lanczos resampling, auto aspect ratio for both 9:16 and 16:9). More than doubles tile pixel area while keeping each sheet under 1568 px so image reviewers catch facial, framing, and text details cleanly without extra rounds.
+
 ## 2026-12-05 — Interactive First-Run Setup & Release Packaging
 
 ### Setup (`setup/setup.js`, `setup/setup.py`)
